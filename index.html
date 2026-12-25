@@ -238,7 +238,7 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
 <section id="how">
   <div class="wrap">
     <div class="eyebrow reveal">How it works</div>
-    <h2 class="reveal">An assistant with its own computer.</h2>
+    <h2 class="reveal">An AI assistant that lives and builds in the iMac.</h2>
     <p class="lede reveal">JoshBot runs on OpenClaw, open-source software installed on the iMac. OpenClaw turns that computer into a small, always-on server for one assistant. You talk to it over iMessage; it does the work on the iMac.</p>
 
     <div class="diagram reveal" id="diagram">
@@ -357,7 +357,10 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
             <div class="msg bot m2b">Added a Groceries section. It's on the page now.</div>
           </div>
         </div>
-        <div class="panel grocery-panel"><h4>Dayboard · new section</h4><div class="app">
+        <div class="panel grocery-panel"><h4>Dayboard · updated</h4><div class="app">
+            <div class="blk revised-base"><h5>December</h5><div class="mgrid" id="mgrid-revised"></div></div>
+            <div class="blk revised-base"><h5>To-dos</h5><div class="chk">Call about furnace</div><div class="chk">Renew passport</div><div class="chk">Book hotel</div></div>
+            <div class="blk revised-base wide"><h5>What I did</h5><div class="lines"><div style="width:86%"></div><div style="width:62%"></div></div></div>
             <div class="blk b4 wide" style="border-color:#CFE3D6;background:#F2F7F3"><h5 style="color:var(--pine)">Groceries · new</h5><div class="chk">Coffee</div><div class="chk">Eggs</div><div class="chk">Lemons</div></div>
         </div></div>
         <button class="replay" type="button">↻ Replay</button>
@@ -611,6 +614,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const g=document.getElementById('mgrid'); if(!g) return;
   for(let i=0;i<35;i++){ const s=document.createElement('span');
     if([3,9,16,22,29].includes(i)) s.className='e'; if([11,24].includes(i)) s.className='t'; if(i===24) s.className='today'; g.appendChild(s); }
+  document.getElementById('mgrid-revised').innerHTML=g.innerHTML;
 })();
 
 /* ---------- demo sequencing ---------- */
@@ -642,6 +646,7 @@ async function play(demo){
     for(const b of ['.b1','.b2','.b3']){ await sleep(450); demo.querySelector(b).classList.add('show'); }
     await sleep(1300);
     demo.querySelector('.m2a').classList.add('show'); await sleep(1200);
+    demo.querySelectorAll('.revised-base').forEach(b=>b.classList.add('show'));
     demo.querySelector('.grocery-panel').classList.add('show');
     demo.querySelector('.b4').classList.add('show'); await sleep(500);
     demo.querySelector('.m2b').classList.add('show');
