@@ -291,7 +291,6 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
     <div class="demo" data-demo="flights">
       <div class="copy reveal">
         <div class="k">01</div>
-        <div class="tag">Build-along project</div>
         <h3>Regularly scan and plot information of interest.</h3>
         <p>JoshBot checks a source on a schedule, keeps the history, charts it on your Dayboard, and texts you when the numbers cross a line you set. Flights are one example; the same pattern works for prices, listings, schedules, or anything published online.</p>
       </div>
@@ -350,7 +349,6 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
             <div class="blk b1"><h5>December</h5><div class="mgrid" id="mgrid"></div></div>
             <div class="blk b2"><h5>To-dos</h5><div class="chk">Call about furnace</div><div class="chk">Renew passport</div><div class="chk">Book hotel</div></div>
             <div class="blk b3 wide"><h5>What I did</h5><div class="lines"><div style="width:86%"></div><div style="width:62%"></div></div></div>
-            <div class="blk b4 wide" style="border-color:#CFE3D6;background:#F2F7F3"><h5 style="color:var(--pine)">Groceries · new</h5><div class="chk">Coffee</div><div class="chk">Eggs</div><div class="chk">Lemons</div></div>
           </div>
         </div>
         <div class="phone" style="margin-top:14px">
@@ -359,6 +357,9 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
             <div class="msg bot m2b">Added a Groceries section. It's on the page now.</div>
           </div>
         </div>
+        <div class="panel grocery-panel"><h4>Dayboard · new section</h4><div class="app">
+            <div class="blk b4 wide" style="border-color:#CFE3D6;background:#F2F7F3"><h5 style="color:var(--pine)">Groceries · new</h5><div class="chk">Coffee</div><div class="chk">Eggs</div><div class="chk">Lemons</div></div>
+        </div></div>
         <button class="replay" type="button">↻ Replay</button>
       </div>
     </div>
@@ -367,30 +368,23 @@ footer .star{color:var(--gold);font-size:18px;display:block;margin-bottom:8px}
     <div class="demo" data-demo="mail">
       <div class="copy reveal">
         <div class="k">03</div>
-        <h3>Connect email, calendar and reminders.</h3>
-        <p>JoshBot has its own inbox: <b>joshbot1221@gmail.com</b>. Forward it a confirmation, a bill or a school email and tell it what to do with it. It reads the message, puts the details on your Dayboard, and schedules the follow-up text.</p>
+        <h3>Find details in email and add them to your Dayboard.</h3>
+        <p>JoshBot has its own inbox: <b>joshbot1221@gmail.com</b>. Once relevant messages are forwarded there, ask it to find what you need. It reads the email, sends you the details, and adds the flight to your Dayboard.</p>
       </div>
       <div class="stage">
         <div class="phone">
           <div class="bar"><div class="av">J</div><div><b>JoshBot</b><small>iMessage</small></div></div>
           <div class="thread">
             <div class="mail" id="mailcard"><div class="ic">✉︎</div><div><b>Fwd: Your trip confirmation</b><br><span style="color:var(--muted)">to joshbot1221@gmail.com</span></div><span class="ok">Read ✓</span></div>
-            <div class="msg me">I forwarded you my airline confirmation. Put the flight on my Dayboard and text me when check-in opens.</div>
+            <div class="msg me">Check my email for an airline confirmation. Send me the confirmation number and add the flight to my Dayboard.</div>
             <div class="typing"><i></i><i></i><i></i></div>
-            <div class="msg bot">Added: DFW → Zurich, Fri May 21, 5:10 PM. Check-in opens 24 hours before — I'll text you Thu May 20 at 5:10 PM.</div>
+            <div class="msg bot">Your confirmation number is K7Q2LM. Added DFW → Zurich, Fri May 21, 5:10 PM to your Dayboard.</div>
           </div>
         </div>
         <div class="panel">
           <h4>Dayboard · May</h4>
           <div class="cal-items">
-            <div class="ci"><div class="d"><small>Thu</small>20</div><div class="t">Check in for Zurich flight<span>Reminder text · 5:10 PM</span></div></div>
-            <div class="ci"><div class="d"><small>Fri</small>21</div><div class="t">Flight DFW → ZRH<span>5:10 PM · confirmation in JoshBot's inbox</span></div></div>
-          </div>
-        </div>
-        <div class="phone" style="margin-top:14px">
-          <div class="thread">
-            <div class="msg time">Thu, May 20 · 5:10 PM</div>
-            <div class="msg bot">Check-in is open for tomorrow's flight to Zurich. Want the link?</div>
+            <div class="ci"><div class="d"><small>Fri</small>21</div><div class="t">Flight DFW → ZRH<span>5:10 PM · confirmation K7Q2LM</span></div></div>
           </div>
         </div>
         <button class="replay" type="button">↻ Replay</button>
@@ -648,6 +642,7 @@ async function play(demo){
     for(const b of ['.b1','.b2','.b3']){ await sleep(450); demo.querySelector(b).classList.add('show'); }
     await sleep(1300);
     demo.querySelector('.m2a').classList.add('show'); await sleep(1200);
+    demo.querySelector('.grocery-panel').classList.add('show');
     demo.querySelector('.b4').classList.add('show'); await sleep(500);
     demo.querySelector('.m2b').classList.add('show');
   }
@@ -655,8 +650,6 @@ async function play(demo){
     if(mail){ mail.classList.add('fly'); }
     demo.querySelector('.panel').classList.add('show');
     for(const c of q('.ci')){ await sleep(500); c.classList.add('show'); }
-    await sleep(1200);
-    phones[1].querySelectorAll('.msg').forEach((m,i)=>setTimeout(()=>m.classList.add('show'),reduce?0:i*500));
   }
   if(kind==='tech'){
     demo.querySelector('.panel').classList.add('show');
